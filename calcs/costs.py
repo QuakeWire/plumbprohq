@@ -24,16 +24,15 @@ MODEL_SOURCE = ("Starter estimating model shown on this page: the per-foot / per
                 "are estimating assumptions, not published prices.")
 
 CATALOG_NOTE = ("The labor hours and material dollars in the scope menu are Plumb Pro catalog "
-                "starter values \u2014 change the rates to your market; the hours and materials "
-                "are editable in the full toolkit. This free page demonstrates the math with the "
-                "catalog's starters, so a homeowner can sanity-check a written quote line by line "
-                "and a contractor can see exactly how a flat-rate catalog price is built before "
-                "deciding whether the full workbook is worth it. Nothing here is a quote for your "
+                "starter values \u2014 change the rates to your market. This free page demonstrates "
+                "the math with the catalog's starters, so a homeowner can sanity-check a written "
+                "quote line by line and a contractor can see exactly how a flat-rate catalog "
+                "price is built. Nothing here is a quote for your "
                 "house: it is the catalog task, priced at the rates you enter.")
 
 MODEL_NOTE = ("The values in this model are starter estimating assumptions shown so the visitor "
               "can see the math \u2014 they are not published prices and they are not a catalog. "
-              "In the full Plumb Pro toolkit you would price this work from your own production "
+              "On your own jobs you would price this work from your own production "
               "rates: your crew's real pace on this kind of job, your supplier's real prices, and "
               "your market's permit and inspection costs. Use this page to understand the shape "
               "of the price and to check a written quote against a transparent model, then adjust "
@@ -59,9 +58,9 @@ RATES_NOTE = ("The three inputs under Your rates are the only numbers this page 
 
 FAIR_NOTE = ("What the tiers mean in the Plumb Pro system: Good is the repair exactly as scoped, "
              "done to code with standard materials. Better is the Good price times 1.25, the tier "
-             "the toolkit uses for upgraded materials and a longer warranty. Best is the Good price "
+             "used for upgraded materials and a longer warranty. Best is the Good price "
              "times 1.5, the premium tier for the best materials, the longest warranty and the "
-             "extras bundled in. They are the toolkit's package multipliers, stated openly, not "
+             "extras bundled in. They are the Plumb Pro package multipliers, stated openly, not "
              "three different jobs. A fair written quote should itemize the task, the fixture or "
              "material grade, what is excluded, the warranty in writing, and whether permits and "
              "inspection are included. Ask what happens to the price if the wall or floor has to "
@@ -166,8 +165,7 @@ def _build(spec):
                        "options": spec["options"], "default": spec["options"][0][0],
                        "help": spec.get("scope_help",
                                         "Plumb Pro catalog starter values \u2014 change the rates "
-                                        "to your market; the hours and materials are editable in "
-                                        "the full toolkit.")})
+                                        "to your market to match your own production rates.")})
         for a in spec.get("addons", []):
             inputs.append({"id": a["id"], "label": a["label"], "type": "select",
                            "group": "The job",
@@ -589,7 +587,7 @@ if(String(v.camera_inspection)!=='0|0'){names.push('Camera inspection');}
 var labor=hrs*v.labor_rate; var materials=mat*(1+v.material_markup/100);
 var base=labor+materials; var good=base+v.trip_fee; var better=good*1.25; var best=good*1.5;
 return {labor: labor, materials: materials, base: base, good: good, better: better, best: best,
-covers: names.join('; ')+'. Starter estimating assumptions shown so you can see the math \\u2014 not published prices; in the toolkit you would price this from your own production rates.',
+covers: names.join('; ')+'. Starter estimating assumptions shown so you can see the math \\u2014 not published prices; on your own jobs you would price this from your own production rates.',
 verdict: 'ok', verdict_text: 'This is a starter estimating model, not a published price. Depth band and length drive the number more than the rates do.'};
 }"""
 
@@ -1346,7 +1344,7 @@ if(ks>0){parts.push(ks+' x kitchen sink rough-in');}
 var labor=hrs*v.labor_rate; var materials=mat*(1+v.material_markup/100);
 var base=labor+materials; var good=base+v.trip_fee; var better=good*1.25; var best=good*1.5;
 return {labor: labor, materials: materials, base: base, good: good, better: better, best: best,
-covers: (parts.length?parts.join('; '):'No fixtures selected')+'. Starter per-fixture estimating values (supply + DWV rough-in combined) shown so you can see the math \\u2014 not published prices; adjustable in the full toolkit.',
+covers: (parts.length?parts.join('; '):'No fixtures selected')+'. Starter per-fixture estimating values (supply + DWV rough-in combined) shown so you can see the math \\u2014 not published prices; adjust the rates to your own market.',
 verdict: 'ok', verdict_text: 'Starter per-fixture estimating values, not published prices. Finish work, permits and inspection are separate.'};
 }"""
 
@@ -1360,7 +1358,7 @@ SPECS.append({
     "inputs_job": [
         {"id": "water_closets", "label": "Water closets", "type": "number", "unit": "count",
          "default": 1, "step": 1, "min": 0, "group": "The job",
-         "help": "Starter per-fixture estimating value: 4.0 hrs and $180 each, supply + DWV rough-in combined. Adjustable in the full toolkit."},
+         "help": "Starter per-fixture estimating value: 4.0 hrs and $180 each, supply + DWV rough-in combined."},
         {"id": "lavatories", "label": "Lavatories", "type": "number", "unit": "count",
          "default": 1, "step": 1, "min": 0, "group": "The job",
          "help": "Starter per-fixture estimating value: 2.5 hrs and $120 each, supply + DWV rough-in combined."},
@@ -1372,7 +1370,7 @@ SPECS.append({
          "help": "Starter per-fixture estimating value: 3.0 hrs and $150 each, supply + DWV rough-in combined."},
     ],
     "compute_js": _ROUGHIN_JS,
-    "ref_table": {"caption": "Starter per-fixture estimating values — supply + DWV rough-in combined (estimating values, adjustable in the full toolkit)",
+    "ref_table": {"caption": "Starter per-fixture estimating values — supply + DWV rough-in combined (estimating values — adjust to your own production rates)",
                   "head": ["Fixture", "Labor hrs each", "Material $ each"],
                   "rows": [["Water closet", "4.0", "$180"], ["Lavatory", "2.5", "$120"],
                            ["Tub/shower valve with drain", "5.0", "$260"], ["Kitchen sink", "3.0", "$150"]]},
@@ -1388,8 +1386,8 @@ SPECS.append({
             "wall and floor. What the model deliberately leaves out is finish work — setting "
             "fixtures, connecting trim, testing for use — because rough-in and finish are separate "
             "phases, separately inspected and usually separately quoted."),
-    "inputs_text": ("The starter values are estimating values, stated openly and adjustable in the full "
-                    "toolkit: water closet 4.0 hours and $180, lavatory 2.5 hours and $120, tub or "
+    "inputs_text": ("The starter values are estimating values, stated openly so you can adjust "
+                    "them to your own production rates: water closet 4.0 hours and $180, lavatory 2.5 hours and $120, tub or "
                     "shower valve with drain 5.0 hours and $260, kitchen sink 3.0 hours and $150 — "
                     "each combining the supply and the drain-waste-vent rough-in for that fixture. "
                     "Long runs back to existing lines, a new vent through the roof, or tying into "

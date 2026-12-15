@@ -6,8 +6,8 @@ Page types:
                         heating, gas-pumps, business)
   * Cost pages        /costs/<slug>/         (cluster: cost)
   * Hubs              /, /calculators/, /costs/
-  * Trust/product     /plumb-pro/, /field-reference/, /about/, /method/,
-                        /privacy/, /contact/
+  * Trust/lead pages  /field-reference/, /field-reference/thanks/, /about/,
+                        /method/, /privacy/, /contact/
   * sitemap.xml, robots.txt, 404.html
 
 Every number a calculator produces comes from the page's own compute
@@ -91,7 +91,7 @@ def rel_prefix(path):
 
 def header(active=""):
     links = [("", "Home"), ("calculators/", "Calculators"), ("costs/", "Cost Guides"),
-             ("plumb-pro/", "Plumb Pro Toolkit"), ("field-reference/", "Free Field Sheet"),
+             ("field-reference/", "Free Field Sheet"),
              ("about/", "About")]
     nav = "".join('<a href="%s"%s>%s</a>' % (href or "./", "", label) for href, label in links)
     return ('<header class="site"><div class="wrap">'
@@ -109,7 +109,6 @@ def footer():
             '<li><a href="costs/">Job cost guides</a></li>'
             '<li><a href="method/">Method &amp; sources</a></li></ul></div>'
             '<div><h3>For contractors</h3><ul>'
-            '<li><a href="plumb-pro/">Plumb Pro toolkit</a></li>'
             '<li><a href="field-reference/">Free field reference sheet</a></li></ul></div>'
             '<div><h3>Site</h3><ul>'
             '<li><a href="about/">About</a></li>'
@@ -224,11 +223,8 @@ def render_tool(p, all_pages):
     out.append("<section><h2>The inputs, explained</h2>%s</section>" % c["inputs"])
     out.append("<section><h2>Rules, code notes and limits</h2>%s</section>" % c["rules"])
 
-    # ---- product band (business + cost pages convert; sizing pages get the magnet) ----
-    if p["cluster"] in ("business", "cost"):
-        out.append(product_band(prefix))
-    else:
-        out.append(magnet_band(prefix))
+    # ---- lead-magnet band (every tool page points at the free field sheet) ----
+    out.append(magnet_band(prefix))
 
     # ---- FAQ ----
     if p.get("faq"):
@@ -295,17 +291,6 @@ def header_at(prefix):
     return hd.replace('href="', 'href="%s' % prefix).replace('href="%s./' % prefix, 'href="%s' % prefix)
 
 
-def product_band(prefix):
-    return ('<section class="band product"><h2>The full pricing system behind these numbers</h2>'
-            '<p>These free tools run the same maths as <strong>Plumb Pro</strong>, the flat-rate '
-            'pricing toolkit for plumbing contractors: a 108-job priced catalog (185 jobs in Premium), '
-            'overhead and break-even calculators, estimating, quote and invoice generators, and job '
-            'costing — one Excel workbook, no subscription.</p>'
-            '<p><strong>Core — $99</strong> (one-time) &nbsp;·&nbsp; <strong>Premium — $249</strong> (one-time, adds the '
-            'shop-system modules, forms, scripts and marketing pack)</p>'
-            '<p><a class="btn" href="%splumb-pro/">See what is inside Plumb Pro</a></p></section>' % prefix)
-
-
 def magnet_band(prefix):
     return ('<section class="band magnet"><h2>Free download: the Plumb Pro Field Reference</h2>'
             '<p>One page for the truck and the job site: code reminders, pipe materials and joining '
@@ -346,7 +331,8 @@ def build():
     import hubs
     for path, content, prio in hubs.render(pages, helpers()):
         write(path, content)
-        sitemap.append((path, prio))
+        if prio is not None:  # None = utility page (e.g. form thanks), kept out of the sitemap
+            sitemap.append((path, prio))
 
     # 404
     write("404.html", head("Page not found", "Page not found", "404.html") +
@@ -374,7 +360,7 @@ def build():
 
 def helpers():
     return {"head": head, "header": header, "header_at": header_at, "footer_at": footer_at, "esc": esc,
-            "page_url": page_url, "CLUSTERS": CLUSTERS, "product_band": product_band,
+            "page_url": page_url, "CLUSTERS": CLUSTERS,
             "magnet_band": magnet_band, "CONFIG": CONFIG, "BASE": BASE, "rel_prefix": rel_prefix}
 
 

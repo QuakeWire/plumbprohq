@@ -6,9 +6,9 @@ same relative-prefix convention as build.py's tool pages.
 """
 
 
-def _chrome(h, path, body, title, meta):
+def _chrome(h, path, body, title, meta, extra=""):
     prefix = h["rel_prefix"](path)
-    return (h["head"](title, meta, path) + "<body>" + h["header_at"](prefix) +
+    return (h["head"](title, meta, path, extra) + "<body>" + h["header_at"](prefix) +
             '<main><div class="wrap">' + body + "</div></main>" +
             h["footer_at"](prefix) + "</body></html>")
 
@@ -42,8 +42,7 @@ def _home(h, pages):
         "<p>There are no black boxes here and no invented numbers. If a value comes from a code "
         "table, the table is named. If a value is a starting assumption — a labor rate, a material "
         "markup, a per-foot production rate — the page says so and lets you change it. That is the "
-        "same standard the <a href=\"plumb-pro/\">Plumb Pro pricing toolkit</a> is built to, and "
-        "it is the standard this site's <a href=\"method/\">method page</a> holds every "
+        "same standard this site's <a href=\"method/\">method page</a> holds every "
         "calculator to.</p>")
     if featured:
         body.append("<h2>Start with the most-used tools</h2>")
@@ -68,7 +67,6 @@ def _home(h, pages):
         body.append(_cards(h, prefix, costs[:6]))
         body.append('<p><a href="costs/">See all %d job cost guides</a></p>' % len(costs))
     body.append(h["magnet_band"](prefix))
-    body.append(h["product_band"](prefix))
     body.append(
         "<h2>Who this site is for</h2>"
         "<p>Working plumbers sizing pipe, apprentices learning why the tables say what they say, "
@@ -121,97 +119,83 @@ def _costs_index(h, pages):
             "quote, the difference is almost always the labor rate and the scope — both are "
             "visible on every page. These are estimates to plan with, not quotes.</p>"]
     body.append(_cards(h, prefix, costs))
-    body.append(h["product_band"](prefix))
+    body.append(h["magnet_band"](prefix))
     return path, _chrome(h, path, "".join(body), "Plumbing Job Cost Guides",
                          "Flat-rate cost guides for common plumbing jobs — water heaters, repipes, drain cleaning, sewer lines and more — computed from a real contractor catalog with your own labor rate and markup."), "0.9"
-
-
-def _plumb_pro(h, pages):
-    path = "plumb-pro/"
-    prefix = h["rel_prefix"](path)
-    cfg = h["CONFIG"]
-    checkout = cfg.get("gumroad_url", "#")
-    body = ["<h1>Plumb Pro: the flat-rate pricing toolkit for plumbing contractors</h1>",
-            '<p class="lede">One Excel workbook that prices the work, runs the shop numbers and '
-            "generates the paperwork — no subscription, no per-seat fees, works offline.</p>",
-            "<h2>What is inside Core ($99, one-time)</h2>",
-            "<p>Eleven interlinked sheets built around a <strong>108-job flat-rate catalog</strong> "
-            "covering toilets and fixtures, water heaters, drain work, pipe repair, water quality, "
-            "gas lines and diagnostics. Every job carries labor hours, material cost and an "
-            "editable parts list, and every price flows from one Settings sheet — your labor rate, "
-            "material markup and trip fee — so the whole book reprices when your costs move.</p>",
-            "<ul><li><strong>Flat Rate Pricing</strong> — the 108-job catalog with Good / Better / "
-            "Best package tiers (Good = base + trip fee, Better × 1.25, Best × 1.5).</li>"
-            "<li><strong>Overhead Calculator &amp; Break-Even</strong> — your true overhead per "
-            "billable hour and the rate that covers it at your target margin. The verified sample "
-            "in the workbook: $11,101 a month of overhead over 259.8 billable hours is $42.73 an "
-            "hour; add $38 burdened labor and break-even is $80.73, which prices to $134.54 at a "
-            "40% margin.</li>"
-            "<li><strong>Material Cost Database</strong> — 60 common parts with supplier, unit "
-            "cost and markup already applied.</li>"
-            "<li><strong>Job Cost Estimator, Quote Generator, Invoice Generator, Service Call "
-            "Log, Customer Database</strong> — the daily paperwork, generated from the same "
-            "numbers.</li>"
-            "<li><strong>User Manual</strong> — a 23-section manual that walks every sheet.</li></ul>",
-            "<h2>What Premium adds ($249, one-time)</h2>",
-            "<p>Everything in Core, expanded to <strong>185 priced jobs across 20 sheets</strong>: "
-            "a 55-job commercial catalog, a tankless and specialty section, a service agreement "
-            "builder, job profitability tracking, crew scheduling and inventory — plus the "
-            "marketing pack (22 social posts, 12 customer emails, 4 phone scripts), the forms and "
-            "scripts pack, and a 90-day business planner.</p>",
-            "<h2>Try the maths free first</h2>",
-            "<p>The <a href=\"%scalculators/\">business tools</a> on this site — the break-even "
-            "rate calculator, the flat-rate price builder, markup vs margin — run the same "
-            "formulas as the workbook, on the same default settings. The "
-            "<a href=\"%scosts/\">cost guides</a> price real jobs from the catalog's starter "
-            "values. If the numbers make sense here, they make sense in the workbook, where every "
-            "value is yours to edit.</p>" % (prefix, prefix),
-            '<p><a class="btn" href="%s">Buy Plumb Pro on Gumroad</a> '
-            "<span class=\"small\">(Checkout opens with the site launch — the link activates "
-            "then.)</span></p>" % h["esc"](checkout),
-            "<p>Also free: the <a href=\"%sfield-reference/\">Plumb Pro Field Reference</a> — the "
-            "one-page sheet for the truck, with the code reminders and quick numbers.</p>" % prefix,
-            "<h2>Questions</h2><dl class=\"faq\">"
-            "<dt>Is it a subscription?</dt><dd>No. One payment, the workbook is yours, and it "
-            "works offline in Excel or a compatible spreadsheet app.</dd>"
-            "<dt>Can I change the prices?</dt><dd>Every price flows from the Settings sheet — "
-            "labor rate, markup, trip fee and tier multipliers — and every job's hours, materials "
-            "and parts list are editable.</dd>"
-            "<dt>Where do the starter numbers come from?</dt><dd>The catalog's labor hours and "
-            "material costs are researched starter values. They are a starting point to calibrate "
-            "against your own job history, not a promise of your market's prices.</dd></dl>"]
-    return path, _chrome(h, path, "".join(body), "Plumb Pro Toolkit — Core $99 / Premium $249",
-                         "Plumb Pro is a one-time-purchase Excel flat-rate pricing toolkit for plumbing contractors: 108-job catalog (185 in Premium), break-even and overhead calculators, quote and invoice generators."), "0.9"
 
 
 def _field_reference(h, pages):
     path = "field-reference/"
     prefix = h["rel_prefix"](path)
-    body = ["<h1>The free Plumb Pro Field Reference</h1>",
-            '<p class="lede">One page for the truck and the job site — free, no email address '
-            "required.</p>",
-            "<p>The field reference condenses the numbers a plumber reaches for most: code "
-            "reminders, pipe materials and joining methods, water heater essentials, drainage "
-            "and venting reminders, rough-in dimensions, fixture drain heights, working pressure "
-            "ranges, and safety notes. It is the companion sheet to the Plumb Pro toolkit, and it "
-            "is free because the fastest way to show how this site works is to hand you something "
-            "useful.</p>",
-            '<p><a class="btn" href="%sdownloads/plumb-pro-field-reference.pdf">Download the '
-            "field reference (PDF)</a></p>" % prefix,
-            "<h2>Print it or keep it on your phone</h2>",
-            "<p>The sheet is a single PDF page designed to print cleanly on letter paper and to "
-            "stay readable on a phone screen. Laminate one for the truck, keep the file on your "
-            "phone, and pair it with the <a href=\"%scalculators/\">calculators</a> here when a "
-            "job needs the full table instead of the reminder.</p>" % prefix,
-            "<h2>What is on it</h2><ul>"
-            "<li>Code reminders: slopes, trap arms, venting and cleanout basics.</li>"
-            "<li>Pipe materials and joining: copper, PEX, PVC, CPVC and steel at a glance.</li>"
-            "<li>Water heaters: sizing reminders, expansion and temperature basics.</li>"
-            "<li>Drainage essentials and the quick numbers: rough-ins, drain heights, pressure "
-            "ranges.</li><li>Safety notes for gas, water and confined work.</li></ul>",
-            h["product_band"](prefix)]
-    return path, _chrome(h, path, "".join(body), "Free Plumb Pro Field Reference (PDF)",
-                         "Download the free one-page Plumb Pro Field Reference: code reminders, pipe materials, rough-in dimensions, drain heights and pressure ranges for the truck and the job site."), "0.8"
+    endpoint = (h["CONFIG"].get("lead_form_endpoint") or "").strip()
+    body = ["<h1>The free Plumber's Field Reference Sheet</h1>",
+            '<p class="lede">One printable page of the numbers a plumber reaches for most '
+            "&mdash; free. Tell us where to send it and the PDF lands in your inbox, ready to "
+            "print for the truck or keep on your phone.</p>",
+            "<h2>What is on the sheet</h2><ul>"
+            "<li><strong>Drainage &amp; venting:</strong> pitch drain lines &frac14; in. per "
+            "foot on pipe 3 in. and under, &frac18; in. per foot on 4 in. and larger &mdash; "
+            "plus trap-arm lengths, cleanout placement and sewer-gas odor checks.</li>"
+            "<li><strong>Codes &amp; standards:</strong> when a permit is expected, lead-free "
+            "(NSF/ANSI 61 &amp; 372) rules, and backflow testing reminders.</li>"
+            "<li><strong>Water heaters:</strong> anode-rod checks, expansion tanks, T&amp;P "
+            "discharge routing, and the usual failure causes for tank and tankless units.</li>"
+            "<li><strong>Water supply:</strong> the 20&ndash;80 psi fixture range, when a PRV "
+            "is required, the 8 fps velocity limit, and support spacing for copper, PEX and "
+            "CPVC.</li>"
+            "<li><strong>Pipe materials &amp; joining:</strong> copper, PEX, CPVC, PVC/ABS, "
+            "galvanized steel and cast iron &mdash; how each is joined and where each "
+            "belongs.</li>"
+            "<li><strong>Safety must-knows:</strong> confined spaces, silica dust, asbestos "
+            "and lead in older buildings, testing gas work, and sewage PPE.</li>"
+            "<li><strong>On the job:</strong> 811 before digging, frost line and water-report "
+            "basics, and photo/notes habits that prevent callbacks.</li>"
+            "<li><strong>Quick numbers:</strong> water closet rough-in, lavatory and kitchen "
+            "drain heights, shower valve and tub spout heights, T&amp;P discharge rules, "
+            "static pressure and fixture flow rates.</li></ul>",
+            '<form class="leadform" method="post" action="%s">'
+            '<p><label for="lead_email"><strong>Email address</strong></label><br>'
+            '<input type="email" id="lead_email" name="email" required '
+            'placeholder="you@yourshop.com"></p>'
+            '<p><button type="submit" class="btn">Send me the sheet</button></p></form>'
+            % h["esc"](endpoint)]
+    if endpoint:
+        body.append(
+            "<p>One email with the PDF attached &mdash; no spam, no list rental, and the "
+            "address is never sold. Unsubscribe any time.</p>")
+    else:
+        body.append(
+            '<p class="small">Email delivery is being switched on &mdash; check back '
+            "shortly.</p>")
+        body.append(
+            '<p><a class="btn secondary" href="%sdownloads/plumb-pro-field-reference.pdf">'
+            "Download the field reference (PDF)</a></p>" % prefix)
+    body.append(
+        "<h2>Made to be used, not filed</h2>"
+        "<p>The sheet is a single PDF page designed to print cleanly on letter paper and to "
+        "stay readable on a phone screen. Laminate one for the truck, keep the file on your "
+        "phone, and pair it with the <a href=\"%scalculators/\">calculators</a> here when a "
+        "job needs the full table instead of the reminder.</p>" % prefix)
+    return path, _chrome(h, path, "".join(body), "Free Plumber's Field Reference Sheet (PDF)",
+                         "Get the free one-page Plumber's Field Reference Sheet by email: drain slope rules (1/4 in. per foot at 3 in. and under, 1/8 in. on 4 in. and larger), rough-in dimensions, drain heights, pressure ranges, pipe materials and safety notes."), "0.8"
+
+
+def _field_reference_thanks(h, pages):
+    path = "field-reference/thanks/"
+    prefix = h["rel_prefix"](path)
+    body = ["<h1>Your field reference is on its way</h1>",
+            "<p class=\"lede\">Thanks &mdash; the Plumber's Field Reference Sheet is being "
+            "sent to the email address you gave.</p>",
+            "<p>It usually arrives within a few minutes. If it is not in your inbox, check "
+            "the spam or promotions folder, and add the sender to your address book so site "
+            "updates reach you.</p>",
+            "<p>While you wait, the <a href=\"%scalculators/\">calculators</a> and "
+            "<a href=\"%scosts/\">job cost guides</a> here run the full tables behind the "
+            "sheet's reminders &mdash; every one shows its formula, its sources and a worked "
+            "example.</p>" % (prefix, prefix)]
+    return path, _chrome(h, path, "".join(body), "Field Reference On Its Way",
+                         "Your free Plumber's Field Reference Sheet is on its way to your inbox.",
+                         extra='<meta name="robots" content="noindex">'), None
 
 
 def _about(h, pages):
@@ -225,10 +209,10 @@ def _about(h, pages):
             "water-hammer arrestor sizing. Every cost guide computes from a real flat-rate "
             "catalog whose starter values are printed on the page. Where a number is an "
             "assumption, the page labels it as one.</p>",
-            "<p>The site is the free companion to <a href=\"%splumb-pro/\">Plumb Pro</a>, the "
-            "flat-rate pricing toolkit for plumbing contractors. The calculators came first as "
-            "the toolkit's own worksheets; publishing them free, with their formulas and sources "
-            "showing, is how we would want to be sold to.</p>" % prefix,
+            "<p>The calculators on this site began as worksheets built alongside a real "
+            "flat-rate pricing catalog, to check the catalog's own math. Publishing them "
+            "free, with their formulas and sources showing, is the point of the site: a "
+            "number you cannot check is a number you should not have to trust.</p>",
             "<h2>How the numbers are checked</h2>",
             "<p>Each calculator ships with test cases taken from published worked examples and "
             "code-table cells, and the build runs those tests before the site is published. The "
@@ -244,7 +228,7 @@ def _about(h, pages):
             "<p>Edited by Morgan Hill, a freelance writer with a B.S. in Biology "
             "(University of Virginia / Virginia Commonwealth University).</p>"]
     return path, _chrome(h, path, "".join(body), "About Plumb Pro HQ",
-                         "Plumb Pro HQ publishes free plumbing calculators and cost guides built only on published code tables and named methods — no invented numbers. The free companion to the Plumb Pro toolkit."), "0.5"
+                         "Plumb Pro HQ publishes free plumbing calculators and cost guides built only on published code tables and named methods — no invented numbers."), "0.5"
 
 
 def _method(h, pages):
@@ -296,20 +280,18 @@ def _privacy(h, pages):
             "this site runs entirely in your browser. The figures you type — rates, prices, job "
             "details — are never sent to a server, stored, or shared. Close the tab and they are "
             "gone.</p>",
-            "<p><strong>No accounts, no forms.</strong> This site has no sign-up, no comment "
-            "system and no contact form collecting personal information. The field reference PDF "
-            "downloads directly, with no email address required.</p>",
+            "<p><strong>No accounts.</strong> This site has no sign-up and no comment system. "
+            "The one form on the site is the field reference signup: if you enter an email "
+            "address there, it is used to send you the sheet and occasional site updates, and "
+            "it is never sold or shared. Every other page works without giving us anything.</p>",
             "<p><strong>Basic analytics.</strong> Like most sites, we may use privacy-respecting "
             "aggregate analytics to count page visits and see which calculators get used, so we "
             "know what to improve. Aggregate counts are not sold or shared, and no advertising "
             "network sets tracking cookies on this site.</p>",
-            "<p><strong>Purchases.</strong> Plumb Pro toolkit purchases are handled by Gumroad, "
-            "whose own privacy policy governs the checkout. We receive order information needed "
-            "to support the product, and nothing else.</p>",
             "<p><strong>Changes.</strong> If this policy changes, the change will be posted on "
             "this page with a new date. This page was last updated December 2026.</p>"]
     return path, _chrome(h, path, "".join(body), "Privacy Policy",
-                         "Plumb Pro HQ privacy: calculators run entirely in your browser, no accounts, no forms, no email required for the free download, no ad tracking."), "0.3"
+                         "Plumb Pro HQ privacy: calculators run entirely in your browser, no accounts, one optional email signup for the free field reference sheet, no ad tracking."), "0.3"
 
 
 def _contact(h, pages):
@@ -321,8 +303,9 @@ def _contact(h, pages):
             "<li><strong>A number that looks wrong.</strong> Tell us the page, the inputs you "
             "used, and the source you checked against. Confirmed errors are fixed, re-tested and "
             "noted on the page.</li>"
-            "<li><strong>Plumb Pro toolkit support</strong> — setup, the Settings sheet, or "
-            "calibrating the catalog to your shop.</li>"
+            "<li><strong>How a cost guide's numbers were built</strong> — the catalog starter "
+            "values, the Good / Better / Best tier math, or applying the rates to your "
+            "market.</li>"
             "<li><strong>A calculator you wish existed.</strong> If it can be built from a "
             "published table or a named method, it belongs here.</li></ul>",
             "<p>Please do not send job photos or addresses — the calculators run in your browser "
@@ -338,8 +321,8 @@ def render(pages, helpers):
     out.append(_home(h, pages))
     out.append(_calculators_index(h, pages))
     out.append(_costs_index(h, pages))
-    out.append(_plumb_pro(h, pages))
     out.append(_field_reference(h, pages))
+    out.append(_field_reference_thanks(h, pages))
     out.append(_about(h, pages))
     out.append(_method(h, pages))
     out.append(_privacy(h, pages))
