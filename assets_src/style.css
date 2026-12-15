@@ -8,6 +8,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
 a{color:var(--navy2);text-decoration:underline;text-underline-offset:2px}
+a{overflow-wrap:break-word}
 a:hover{color:var(--copper-d)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px}
 header.site{background:var(--navy);color:#fff}
