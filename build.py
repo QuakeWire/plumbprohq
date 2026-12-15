@@ -197,7 +197,7 @@ def render_tool(p, all_pages):
                    % (esc(o["label"]), unit, o["id"]))
     out.append("</table>")
     out.append('<div id="verdict" class="verdict ok" style="display:none"></div>')
-    out.append('<div class="btnrow"><button type="button" class="btn secondary" id="pp_print">Print this calculation</button></div>')
+    out.append('<div class="btnrow"><button type="button" class="btn secondary" id="pp_print">Print / Save PDF</button></div>')
     out.append("</div></section>")
 
     # ---- formula ----
@@ -248,7 +248,7 @@ def render_tool(p, all_pages):
     by_slug = {q["slug"]: q for q in all_pages}
     rel = [by_slug[s] for s in rel_slugs if s in by_slug][:4]
     if rel:
-        out.append('<section><h2>Related tools</h2><div class="cards">')
+        out.append('<section class="noprint"><h2>Related tools</h2><div class="cards">')
         for q in rel:
             out.append('<div class="tcard"><h3><a href="%s%s">%s</a></h3><p>%s</p></div>'
                        % (prefix, page_url(q), esc(q["title"]), esc(q["summary"])))

@@ -87,7 +87,28 @@ footer.site h3{color:#fff;margin-top:0;font-size:1rem}
 footer.site ul{list-style:none;margin:0;padding:0}
 footer.site li{margin:5px 0}
 @media print{
-  header.site,footer.site,.btnrow,nav.main{display:none}
-  body{background:#fff;font-size:12pt}
-  .card,.tool{border:none;padding:0}
+  /* Print / Save PDF (competitor-gap Addition 6.2): the paper copy is the
+     visitor's own record — their current inputs, the live result, the
+     formula and the sources/stamp. Navigation, the print button itself,
+     the lead-magnet band, the email-capture form and related-tool cards
+     never print. Results live in plain table cells and form fields print
+     their current values, so the live DOM state is what lands on paper. */
+  header.site,footer.site,nav.main,.crumb,.btnrow,#pp_print,
+  .band.magnet,.leadform,.noprint{display:none !important}
+  body{background:#fff;color:#000;font-size:12pt}
+  main{padding:0}
+  .wrap{max-width:none;padding:0}
+  a{color:#000;text-decoration:none}
+  .card,.tool{border:none;padding:0;margin:0}
+  fieldset{border:1px solid #999;break-inside:avoid}
+  .field input,.field select{border:1px solid #999;background:#fff;color:#000}
+  .help{color:#333}
+  .results{background:#fff;border:2px solid #333;break-inside:avoid}
+  .results h3{color:#000}
+  table.out td{border-bottom:1px solid #bbb}
+  .verdict{background:#fff !important;color:#000;border:1px solid #666;break-inside:avoid}
+  .formula,.example{background:#fff;border:1px solid #999;break-inside:avoid}
+  table.ref th{background:#fff}
+  .stamp{color:#333;border-top:1px solid #999}
+  @page{margin:16mm}
 }
