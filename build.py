@@ -91,6 +91,7 @@ def rel_prefix(path):
 
 def header(active=""):
     links = [("", "Home"), ("calculators/", "Calculators"), ("costs/", "Cost Guides"),
+             ("tools/", "Homeowner Tools"),
              ("field-reference/", "Free Field Sheet"),
              ("about/", "About")]
     nav = "".join('<a href="%s"%s>%s</a>' % (href or "./", "", label) for href, label in links)
@@ -107,6 +108,7 @@ def footer():
             '<div><h3>Calculators</h3><ul>'
             '<li><a href="calculators/">All calculators</a></li>'
             '<li><a href="costs/">Job cost guides</a></li>'
+            '<li><a href="tools/">Homeowner tools</a></li>'
             '<li><a href="method/">Method &amp; sources</a></li></ul></div>'
             '<div><h3>For contractors</h3><ul>'
             '<li><a href="field-reference/">Free field reference sheet</a></li></ul></div>'

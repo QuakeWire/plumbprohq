@@ -4,6 +4,7 @@ build.py calls hubs.render(pages, helpers) and writes each returned
 (path, html, priority) tuple into dist/. All links are built with the
 same relative-prefix convention as build.py's tool pages.
 """
+import tools_pages
 
 
 def _chrome(h, path, body, title, meta, extra=""):
@@ -66,6 +67,17 @@ def _home(h, pages):
             "and every page cross-checks against Angi's published national data.</p>")
         body.append(_cards(h, prefix, costs[:6]))
         body.append('<p><a href="costs/">See all %d job cost guides</a></p>' % len(costs))
+    body.append("<h2>Homeowner tools: games and check-ups</h2>")
+    body.append(
+        "<p>Four free tools built for homeowners, in the <a href=\"tools/\">Homeowner Tools</a> "
+        "section: <a href=\"tools/guess-the-repair/\">Guess the Repair</a>, a price game priced "
+        "from the cost guides themselves; the <a href=\"tools/home-health-score/\">Home Health "
+        "Score</a>, a 16-item plumbing check-up for your house; "
+        "<a href=\"tools/diy-or-call-a-pro/\">DIY or Call a Pro?</a>, a safety-first judgment "
+        "game over twenty real scenarios; and <a href=\"tools/water-heater-clock/\">Your Water "
+        "Heater's Clock</a>, which places your heater in its published DOE service-life range. "
+        "All four run in your browser, and the two games and the clock show their rules on the "
+        "page.</p>")
     body.append(h["magnet_band"](prefix))
     body.append(
         "<h2>Who this site is for</h2>"
@@ -327,4 +339,5 @@ def render(pages, helpers):
     out.append(_method(h, pages))
     out.append(_privacy(h, pages))
     out.append(_contact(h, pages))
+    out.extend(tools_pages.render(h, pages))
     return out

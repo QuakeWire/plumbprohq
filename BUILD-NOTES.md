@@ -140,3 +140,51 @@ hand computations shown in the test notes.
 - Cost-guide starter values are the Plumb Pro catalog's, not surveyed
   market prices; the sewer and rough-in pages use labelled estimating
   models where the catalog has no anchor.
+
+## Homeowner tools (added December 18, 2026 — items 20–23)
+
+Four interactive pages under `/tools/`, rendered by `tools_pages.py`
+through `hubs.render()` with the site's shared chrome. All run entirely
+in the visitor's browser (ES5 JS, count-only GA events, localStorage
+only where the page says so). Tested by
+`tests/homeowner_tools_tests.py` (42 checks), which extracts the actual
+shipped data and engine code from the built pages in `dist/`:
+
+- **Guess the Repair** (`/tools/guess-the-repair/`): the 12-card deck's
+  prices are NOT hand-written estimates. Each is the Good price of the
+  matching cost guide in `calcs/costs.py`, computed by running that
+  page's own `compute` function at its default inputs ($125/hr labor,
+  35% markup, $89 trip fee, first scope option). The test recomputes
+  every deck price from the cost pages and fails on any drift. Scoring
+  rule (printed on the page): points = max(0, 100 − round(% error)).
+  Weekly round = 5 jobs seeded by ISO week; the "leaderboard" is the
+  visitor's own top-5 rounds in localStorage, labelled as such.
+- **Home Health Score** (`/tools/home-health-score/`): 16 maintenance
+  items, weights printed on the page and summing to exactly 100
+  (test-asserted). Scoring method (printed): Up to date = full weight,
+  Not sure = half, Overdue/never = 0, Doesn't apply = excluded with the
+  score renormalized over applicable weight only. Bands (85+ Well kept /
+  65–84 Mostly sound / 45–64 Falling behind / <45 At risk) are labelled
+  on the page as this site's editorial bands. Maintenance rhythm follows
+  the site's field reference sheet (flush yearly, anode rod 3–5 years,
+  T&P yearly, 20–80 psi fixture range). Reminders are a client-side .ics
+  download only — no email is promised or collected.
+- **DIY or Call a Pro?** (`/tools/diy-or-call-a-pro/`): 20 scenarios —
+  8 DIY, 3 DIY-with-caution, 9 Call a Pro. The safety rule is printed on
+  the page and test-enforced: any scenario involving gas lines, the
+  main sewer line, slab leaks, water heater installation/replacement,
+  or backflow preventers is always a Pro verdict; permit/licence work
+  likewise. The garbage-disposal swap is the deck's argued caution card
+  (identical unit, electrical disconnect is the condition, stated on
+  the card).
+- **Your Water Heater's Clock** (`/tools/water-heater-clock/`): life
+  ranges are the U.S. DOE Energy Saver figures — storage tank 10–15
+  years, tankless "more than 20 years." Tankless is modelled as a
+  20–25 year PLANNING window and labelled on the page as a planning
+  window, not a DOE figure; heat pump tanks follow the storage range
+  and say so. The risk band (Low / Watch / Elevated / Plan now) comes
+  from printed editorial point rules (age-in-range, maintenance,
+  warning signs; water at the base overrides upward and carries the
+  "leak = tank is done, replace don't repair" line). The tool never
+  outputs a failure probability or a failure date — ranges and bands
+  only, with that limit stated on the page.
