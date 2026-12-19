@@ -4,6 +4,7 @@ build.py calls hubs.render(pages, helpers) and writes each returned
 (path, html, priority) tuple into dist/. All links are built with the
 same relative-prefix convention as build.py's tool pages.
 """
+import articles_pages
 import tools_pages
 
 
@@ -340,4 +341,5 @@ def render(pages, helpers):
     out.append(_privacy(h, pages))
     out.append(_contact(h, pages))
     out.extend(tools_pages.render(h, pages))
+    out.extend(articles_pages.render(h, pages))
     return out
