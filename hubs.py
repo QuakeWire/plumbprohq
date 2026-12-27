@@ -166,7 +166,9 @@ def _field_reference(h, pages):
             "<li><strong>Quick numbers:</strong> water closet rough-in, lavatory and kitchen "
             "drain heights, shower valve and tub spout heights, T&amp;P discharge rules, "
             "static pressure and fixture flow rates.</li></ul>",
-            '<form class="leadform" method="post" action="%s">'
+            '<form class="leadform" method="post" action="%s" '
+            'onsubmit="try{gtag(\'event\',\'field_sheet_requested\','
+            '{transport_type:\'beacon\'});}catch(e){}">' 
             '<p><label for="lead_email"><strong>Email address</strong></label><br>'
             '<input type="email" id="lead_email" name="email" required '
             'placeholder="you@yourshop.com"></p>'
